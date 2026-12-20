@@ -1,19 +1,39 @@
 # Visão AL6 — quem só consome IA é controlado por ela
 
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+[![Visão AL6: não só consuma a IA](guia/assets/banner.jpg)](https://inematds.github.io/visao-al6/guia/)
+
+## O que é
+
 Você usa IA todo dia, mas as regras dela são de outra pessoa: a plataforma decide o que ela pode fazer, e o
 debate sobre alinhamento mostra que nem quem a constrói garante que consegue pará-la. Este projeto junta a
 **visão do Nei Maldaner (INEMA)** sobre isso e um **kit de terminal** para você abrir o motor da IA, montar uma
 solução sua com motor trocável e descobrir onde você (ou sua empresa, ou seu órgão público) está na escada
-**AL1 → AL6**. Tudo roda no seu computador com Python 3, sem internet, sem login e sem API.
+**AL1 → AL6**. Tudo roda no seu computador com Python 3.10+, sem internet, sem login e sem chamar serviço externo.
 
 - **A visão, as chamadas e as palavras que mais se repetem no debate:** [VISAO.md](VISAO.md)
-- **O kit:** pasta [`kit/`](kit/)
+- **O kit:** pasta [`kit/`](kit/) (baixe o repositório inteiro: um teste confere os números de `fonte/`)
+
+## 📖 Guia de uso
+
+Guia completo (landing + passo a passo): **https://inematds.github.io/visao-al6/guia/**
+
+## Pedido para colar na sua IA
+
+O pedido completo, com botão de copiar, está na seção "Na prática" do guia.
+
+---
+
+## Instalação técnica
+
+Pré-requisito: Python 3.10 ou mais novo. Nenhuma dependência, nenhum download de modelo.
 
 ## O kit em 3 minutos
 
 ```bash
 cd kit
-python3 -m unittest -v                                   # 12 testes, todos devem passar
+python3 -m unittest -v                                   # 12 testes, todos devem passar (motor, troca, posição, contagem)
 
 # 1. Abrir o motor: um modelo de linguagem de brinquedo
 python3 motor.py treinar textos/exemplo.txt pesos.json   # lê o texto e monta a tabela (os "pesos")

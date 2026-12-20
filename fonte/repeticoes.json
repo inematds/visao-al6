@@ -104,5 +104,9 @@
     "powerful": 2
    }
   }
- ]
+ ],
+ "maior_sequencia": {
+  "frase": "alignment",
+  "vezes_seguidas": 8
+ }
 }

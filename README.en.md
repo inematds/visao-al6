@@ -1,0 +1,86 @@
+# Visão AL6 — If you only consume AI, it controls you
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+[![Visão AL6: Don’t just consume AI](guia/assets/banner-en.jpg)](https://inematds.github.io/visao-al6/guia/en/)
+
+## What it is
+
+You use AI every day, but someone else sets its rules. The platform decides what it can do, and the
+alignment debate shows that even the people building it can’t guarantee they can stop it. This project combines
+**Nei Maldaner’s (INEMA) perspective** on the issue with a **command-line kit** that lets you look inside an AI engine,
+build your own solution with a swappable engine, and find out where you (or your company or government agency) stand
+on the **AL1 → AL6** ladder. Everything runs on your computer with Python 3.10+, with no internet connection, login, or calls to external services.
+
+- **The perspective, the hooks, and the most frequently repeated words in the debate:** [VISAO.md](VISAO.md) (in Portuguese)
+- **The kit:** the [`kit/`](kit/) folder (download the entire repository because one test checks the numbers in `fonte/`)
+
+## 📖 User guide
+
+Full guide (landing page and step-by-step instructions) at **https://inematds.github.io/visao-al6/guia/en/**
+
+## Prompt to paste into your AI
+
+The full prompt, with a copy button, is in the guide’s “In practice” section.
+
+---
+
+## Technical setup
+
+Requires Python 3.10 or later. No dependencies or model downloads.
+
+## The kit in 3 minutes
+
+```bash
+cd kit
+python3 -m unittest -v                                   # All 12 tests should pass (engine, swapping, position, counting)
+
+# 1. Look inside the engine: a toy language model
+python3 motor.py treinar textos/exemplo.txt pesos.json   # reads the text and builds the table (the "weights")
+python3 motor.py olhar pesos.json controle               # shows what the engine thinks comes after "controle"
+python3 motor.py gerar pesos.json "quem" 12              # generates text one word at a time
+
+# 2. Your own solution with a swappable engine
+python3 troca_motor.py --todos "fui cobrado duas vezes"  # same task with 3 engines, with the external engine disabled by default
+
+# 3. Find your place on the ladder
+python3 posicao.py                                       # 8 yes/no questions
+python3 posicao.py snsnsnnn --perfil empresa             # or answer all at once using one of these profiles: pessoa, empresa, governo
+
+# 4. Find the most frequently repeated words in any transcript of your own
+python3 repeticoes.py minha-transcricao.txt
+```
+
+| File | What it shows |
+|---|---|
+| `kit/motor.py` | Inside a language model: data → weight table → next-word selection |
+| `kit/troca_motor.py` | You own the rule, the data, and the log, and you can swap out the engine. If the external engine fails, the local one takes over |
+| `kit/posicao.py` | Whether you’re a consumer or a builder, how much control you have over the AI, and which rung of AL1–AL6 you operate on |
+| `kit/repeticoes.py` | Counts recurring themes in a transcript (control, alignment, power, the race…) |
+
+## The ladder
+
+AL1 through AL5 come from the [Escada 2028](https://github.com/inematds/futuro2028) kit. AL6 is INEMA’s interpretation,
+explained in the [Controle AL6](https://github.com/inematds/controle-al6) kit. The AI can suggest improvements to its own
+work. Only people can change the rules.
+
+## What this project doesn’t claim
+
+- The project makes no claims about any company’s intentions. The statements from the debate are the speakers’ arguments.
+- The 92% cited in the debate applies only to a specific scenario and gives no estimate for human extinction.
+- Using a terminal alone gives you no independence from a third-party AI. Independence requires running your own code,
+  data, and engine.
+- The kit’s toy engine shows how the pieces fit together on a smaller scale than a real model.
+
+## The process from start to finish
+
+1. 🧠 **Request**. Nei asked for a project that captures his perspective, the hooks from the debate video on control and
+   alignment, and how often those themes recur. It uses the same reference as the Controle AL6 kit.
+2. ⚙️ **Transcription**. Run `inemavox/transcrever_v1.py --whisper-model large-v3` through the GPU queue (`fila-vaga gpu`).
+   Keep the transcript outside the repository.
+3. ⚙️ **Counting**. Run `python3 kit/repeticoes.py <transcrição> > fonte/repeticoes.json`. The
+   `test_numeros_publicados_batem` test verifies the numbers used in the guide and video.
+4. 🧠 **Perspective and hooks**. `VISAO.md` avoids attributing intent and keeps the 92% tied to its specific scenario.
+5. ⚙️ **Kit**. `kit/*.py` uses pure Python. Run `cd kit && python3 -m unittest -v`.
+6. 🤖 **Guide**. The `projetos-landing-guia` skill generates `guia/index.html` + `guia/en/` + `guia/es/`.
+7. 🧠 **Video**. Nei presents his perspective (avatar in HeyGen Studio) → editing → queue x3 → link in the guide and on the portal.

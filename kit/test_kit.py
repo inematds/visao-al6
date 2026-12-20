@@ -41,7 +41,7 @@ class TrocaMotor(unittest.TestCase):
 
     def test_nuvem_desligada_cai_no_local(self):
         r = troca_motor.classificar("quero cancelar meu plano", "nuvem")
-        self.assertEqual(r["motor"], "regra")
+        self.assertEqual(r["motor"], "local")
         self.assertEqual(r["categoria"], "cancelamento")
         self.assertTrue(r["falharam"][0].startswith("nuvem:"))
 
@@ -68,19 +68,27 @@ class Posicao(unittest.TestCase):
 
 class Repeticoes(unittest.TestCase):
     def test_contagem_travada(self):
-        texto = "Alignment. Alignment. We need control, not alignment. Controllable tools. China, China."
+        texto = "Alignment. Alignment. Alignment. We need control, not alignment. Controllable tools. China, China."
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
             f.write(texto)
         saida = subprocess.run([sys.executable, str(AQUI / "repeticoes.py"), f.name],
                                capture_output=True, text=True, check=True).stdout
-        vezes = {t["tema"]: t["vezes"] for t in json.loads(saida)["temas"]}
-        self.assertEqual((vezes["alinhamento"], vezes["controle"], vezes["China"]), (3, 2, 2))
+        d = json.loads(saida)
+        vezes = {t["tema"]: t["vezes"] for t in d["temas"]}
+        self.assertEqual((vezes["alinhamento"], vezes["controle"], vezes["China"]), (4, 2, 2))
+        self.assertEqual(d["maior_sequencia"], {"frase": "alignment", "vezes_seguidas": 3})
 
     def test_numeros_publicados_batem(self):
-        """Os números do guia e do roteiro saem deste arquivo; se mudar, o teste avisa."""
+        """Todos os números do guia, do VISAO.md e do roteiro saem deste arquivo; se mudar, o teste avisa."""
         d = json.loads((AQUI.parent / "fonte/repeticoes.json").read_text(encoding="utf-8"))
         vezes = {t["tema"]: t["vezes"] for t in d["temas"]}
-        self.assertEqual((vezes["controle"], vezes["alinhamento"], vezes["superinteligência"]), (22, 17, 10))
+        publicados = {"humanos / humanidade": 24, "controle": 22, "alinhamento": 17, "China": 17,
+                      "regulação / regra": 11, "superinteligência": 10, "perder / perda": 9,
+                      "corrida": 8, "segurança": 5, "risco / perigo": 5, "governo": 3}
+        self.assertEqual({k: vezes[k] for k in publicados}, publicados)
+        self.assertEqual(vezes["controle"] + vezes["alinhamento"], 39)
+        self.assertEqual(d["palavras_no_video"], 4139)
+        self.assertEqual(d["maior_sequencia"], {"frase": "alignment", "vezes_seguidas": 8})
 
 
 if __name__ == "__main__":

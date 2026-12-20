@@ -5,7 +5,7 @@ A tarefa (classificar um pedido de cliente) é sua: a regra, o formato de entrad
 e saída e o registro ficam no seu código. O motor é uma peça que se troca.
 
   - "regra":  motor local por palavras-chave, sem IA. Funciona isolado.
-  - "local":  o motor de brinquedo do motor.py, treinado com os SEUS exemplos.
+  - "local":  compara o pedido com as palavras dos SEUS exemplos (textos/pedidos.json).
   - "nuvem":  lugar de um serviço externo. Vem DESLIGADO: este kit não chama
               nenhuma API. Serve para mostrar que, se a plataforma sair do ar ou
               mudar a regra, a sua solução continua com os outros motores.
@@ -54,8 +54,8 @@ MOTORES = {"regra": motor_regra, "local": motor_local, "nuvem": motor_nuvem}
 
 
 def classificar(pedido: str, motor: str = "regra") -> dict:
-    """A parte que é SUA: tenta o motor pedido e, se falhar, cai no próximo local."""
-    ordem = [motor] + [m for m in ("regra", "local") if m != motor]
+    """A parte que é SUA: tenta o motor pedido e, se falhar, cai no motor local e depois na regra."""
+    ordem = [motor] + [m for m in ("local", "regra") if m != motor]
     tentativas = []
     for nome in ordem:
         try:

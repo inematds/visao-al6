@@ -35,8 +35,20 @@ def main(caminho: str) -> None:
             formas[a] = formas.get(a, 0) + 1
         resultado.append({"tema": tema, "vezes": len(achados), "formas": formas})
     resultado.sort(key=lambda r: -r["vezes"])
-    json.dump({"palavras_no_video": palavras, "temas": resultado}, sys.stdout,
+    json.dump({"palavras_no_video": palavras, "temas": resultado,
+               "maior_sequencia": maior_sequencia(texto)}, sys.stdout,
               ensure_ascii=False, indent=1)
+
+
+def maior_sequencia(texto: str) -> dict:
+    """A mesma frase curta dita várias vezes seguidas (ex.: "Alignment. Alignment. ...")."""
+    frases = [f.strip(" .!?,\n") for f in re.split(r"[.!?]\s+", texto) if f.strip(" .!?,\n")]
+    melhor, atual, palavra = 0, 0, ""
+    for i, f in enumerate(frases):
+        atual = atual + 1 if i and f == frases[i - 1] else 1
+        if atual > melhor and len(f.split()) <= 3:
+            melhor, palavra = atual, f
+    return {"frase": palavra, "vezes_seguidas": melhor}
 
 
 if __name__ == "__main__":
