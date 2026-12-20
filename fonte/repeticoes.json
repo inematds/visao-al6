@@ -1,0 +1,108 @@
+{
+ "palavras_no_video": 4139,
+ "temas": [
+  {
+   "tema": "humanos / humanidade",
+   "vezes": 24,
+   "formas": {
+    "humans": 11,
+    "human": 11,
+    "humanity": 2
+   }
+  },
+  {
+   "tema": "controle",
+   "vezes": 22,
+   "formas": {
+    "control": 16,
+    "controlled": 1,
+    "controllable": 4,
+    "controls": 1
+   }
+  },
+  {
+   "tema": "alinhamento",
+   "vezes": 17,
+   "formas": {
+    "alignment": 14,
+    "aligned": 3
+   }
+  },
+  {
+   "tema": "China",
+   "vezes": 17,
+   "formas": {
+    "china": 17
+   }
+  },
+  {
+   "tema": "regulação / regra",
+   "vezes": 11,
+   "formas": {
+    "laws": 2,
+    "regulate": 1,
+    "regulation": 5,
+    "regulated": 1,
+    "regulations": 1,
+    "rules": 1
+   }
+  },
+  {
+   "tema": "superinteligência",
+   "vezes": 10,
+   "formas": {
+    "superintelligence": 10
+   }
+  },
+  {
+   "tema": "perder / perda",
+   "vezes": 9,
+   "formas": {
+    "lose": 2,
+    "lost": 4,
+    "losing": 1,
+    "loss": 2
+   }
+  },
+  {
+   "tema": "corrida",
+   "vezes": 8,
+   "formas": {
+    "race": 8
+   }
+  },
+  {
+   "tema": "segurança",
+   "vezes": 5,
+   "formas": {
+    "safety": 2,
+    "unsafe": 1,
+    "safe": 2
+   }
+  },
+  {
+   "tema": "risco / perigo",
+   "vezes": 5,
+   "formas": {
+    "dangerous": 1,
+    "risk": 2,
+    "risks": 1,
+    "risky": 1
+   }
+  },
+  {
+   "tema": "governo",
+   "vezes": 3,
+   "formas": {
+    "government": 3
+   }
+  },
+  {
+   "tema": "poder",
+   "vezes": 2,
+   "formas": {
+    "powerful": 2
+   }
+  }
+ ]
+}

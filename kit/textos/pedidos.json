@@ -1,0 +1,17 @@
+{
+ "cancelamento": [
+  "quero cancelar meu plano hoje",
+  "como faço para encerrar a assinatura",
+  "preciso sair do contrato e cancelar"
+ ],
+ "cobrança": [
+  "a fatura veio com valor errado",
+  "fui cobrado duas vezes no boleto",
+  "o pagamento não aparece na minha fatura"
+ ],
+ "suporte": [
+  "o sistema deu erro e travou",
+  "não consigo acesso com minha senha",
+  "o aplicativo parou e não funciona"
+ ]
+}

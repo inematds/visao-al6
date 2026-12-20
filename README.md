@@ -1,0 +1,66 @@
+# Visão AL6 — quem só consome IA é controlado por ela
+
+Você usa IA todo dia, mas as regras dela são de outra pessoa: a plataforma decide o que ela pode fazer, e o
+debate sobre alinhamento mostra que nem quem a constrói garante que consegue pará-la. Este projeto junta a
+**visão do Nei Maldaner (INEMA)** sobre isso e um **kit de terminal** para você abrir o motor da IA, montar uma
+solução sua com motor trocável e descobrir onde você (ou sua empresa, ou seu órgão público) está na escada
+**AL1 → AL6**. Tudo roda no seu computador com Python 3, sem internet, sem login e sem API.
+
+- **A visão, as chamadas e as palavras que mais se repetem no debate:** [VISAO.md](VISAO.md)
+- **O kit:** pasta [`kit/`](kit/)
+
+## O kit em 3 minutos
+
+```bash
+cd kit
+python3 -m unittest -v                                   # 12 testes, todos devem passar
+
+# 1. Abrir o motor: um modelo de linguagem de brinquedo
+python3 motor.py treinar textos/exemplo.txt pesos.json   # lê o texto e monta a tabela (os "pesos")
+python3 motor.py olhar pesos.json controle               # o que o motor acha que vem depois de "controle"
+python3 motor.py gerar pesos.json "quem" 12              # gera texto palavra por palavra
+
+# 2. Solução sua, motor trocável
+python3 troca_motor.py --todos "fui cobrado duas vezes"  # mesma tarefa com 3 motores; o externo vem desligado
+
+# 3. Onde você está na escada
+python3 posicao.py                                       # 8 perguntas s/n
+python3 posicao.py snsnsnnn --perfil empresa             # ou de uma vez; perfis: pessoa, empresa, governo
+
+# 4. As palavras que mais se repetem (em qualquer transcrição sua)
+python3 repeticoes.py minha-transcricao.txt
+```
+
+| Arquivo | O que mostra |
+|---|---|
+| `kit/motor.py` | Dentro de um modelo de linguagem: dados → tabela de pesos → escolha da próxima palavra |
+| `kit/troca_motor.py` | A regra, os dados e o registro são seus; o motor é uma peça que se troca. Se o externo falha, o local assume |
+| `kit/posicao.py` | Consumidor ou construtor, quanto da IA está nas suas mãos e em que degrau AL1–AL6 você opera |
+| `kit/repeticoes.py` | Conta os temas que se repetem numa transcrição (controle, alinhamento, poder, corrida…) |
+
+## A escada
+
+AL1 a AL5 vêm do kit [Escada 2028](https://github.com/inematds/futuro2028). O AL6 é uma leitura do INEMA,
+detalhada no kit [Controle AL6](https://github.com/inematds/controle-al6): a IA propõe melhorar o próprio
+trabalho, mas mudar as regras fica fora do alcance dela.
+
+## O que este projeto não diz
+
+- Não afirma o que nenhuma empresa pretende: as frases do debate são argumentos de quem fala nele.
+- Os 92% citados no debate valem só para um cenário específico, não para o fim da humanidade.
+- O terminal sozinho não torna independente uma IA de terceiros. Só é independente o que roda com código, dados e
+  motor seus.
+- O motor do kit é de brinquedo: mostra as peças, não a escala de um modelo real.
+
+## O processo, do início ao fim
+
+1. 🧠 **Pedido**: o Nei pediu um projeto com a visão dele e as chamadas do vídeo de debate sobre controle e
+   alinhamento, mais as repetições desses temas. A referência é a mesma do kit Controle AL6.
+2. ⚙️ **Transcrição**: `inemavox/transcrever_v1.py --whisper-model large-v3`, pela fila de GPU (`fila-vaga gpu`).
+   A transcrição fica fora do repositório.
+3. ⚙️ **Contagem**: `python3 kit/repeticoes.py <transcrição> > fonte/repeticoes.json`. O teste
+   `test_numeros_publicados_batem` trava os números que vão para o guia e o vídeo.
+4. 🧠 **Visão e chamadas**: `VISAO.md`, com as travas (sem intenção atribuída, 92% só no cenário).
+5. ⚙️ **Kit**: `kit/*.py` em Python puro; `cd kit && python3 -m unittest -v`.
+6. 🤖 **Guia**: skill `projetos-landing-guia` → `guia/index.html` + `guia/en/` + `guia/es/`.
+7. 🧠 **Vídeo**: o Nei fala a visão (avatar no estúdio HeyGen) → montagem → fila x3 → link no guia e no portal.
