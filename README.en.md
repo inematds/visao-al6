@@ -82,5 +82,11 @@ work. Only people can change the rules.
    `test_numeros_publicados_batem` test verifies the numbers used in the guide and video.
 4. 🧠 **Perspective and hooks**. `VISAO.md` avoids attributing intent and keeps the 92% tied to its specific scenario.
 5. ⚙️ **Kit**. `kit/*.py` uses pure Python. Run `cd kit && python3 -m unittest -v`.
-6. 🤖 **Guide**. The `projetos-landing-guia` skill generates `guia/index.html` + `guia/en/` + `guia/es/`.
-7. 🧠 **Video**. Nei presents his perspective (avatar in HeyGen Studio) → editing → queue x3 → link in the guide and on the portal.
+6. 🤖 **Guide**: `projetos-landing-guia` skill → `guia/index.html` + `guia/en/` + `guia/es/`; the
+   `pronto-para-revisar.py` gate, an independent review in Portuguese (PT), and one check per language. Push → GitHub Pages (Actions).
+7. 🤖 **Portal and PRO**: `atualiza-portal` skill (`publica.sh`) → card in `communityProjects`, project board,
+   inemabuscas, and PRO catalog.
+8. 🤖 **Telegram**: `postar-telegram` skill → topic in INEMA.IA CONCEITOS + MENU + block in INEMA.VIP 306.
+9. ⚙️ **Videos**: `python3 ~/projetos/guia-videos/produzir.py um visao-al6` → job in the `guia-videos` queue in
+   `continua`: a 16:9 explainer with Nei presenting the vision (avatar in HeyGen Studio) + a 9:16 promo, both published on
+   YouTube. `guia_videos.py vincular` and the `guia-videos` timer add the videos to the guide in all three languages.

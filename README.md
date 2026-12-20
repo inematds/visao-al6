@@ -82,5 +82,11 @@ trabalho, mas mudar as regras fica fora do alcance dela.
    `test_numeros_publicados_batem` trava os números que vão para o guia e o vídeo.
 4. 🧠 **Visão e chamadas**: `VISAO.md`, com as travas (sem intenção atribuída, 92% só no cenário).
 5. ⚙️ **Kit**: `kit/*.py` em Python puro; `cd kit && python3 -m unittest -v`.
-6. 🤖 **Guia**: skill `projetos-landing-guia` → `guia/index.html` + `guia/en/` + `guia/es/`.
-7. 🧠 **Vídeo**: o Nei fala a visão (avatar no estúdio HeyGen) → montagem → fila x3 → link no guia e no portal.
+6. 🤖 **Guia**: skill `projetos-landing-guia` → `guia/index.html` + `guia/en/` + `guia/es/`; trava
+   `pronto-para-revisar.py`, revisor independente (PT) e uma conferência por idioma. Push → GitHub Pages (Actions).
+7. 🤖 **Portal e PRO**: skill `atualiza-portal` (`publica.sh`) → card em `communityProjects`, quadro de projetos,
+   inemabuscas e catálogo PRO.
+8. 🤖 **Telegram**: skill `postar-telegram` → tópico no INEMA.IA CONCEITOS + MENU + bloco no INEMA.VIP 306.
+9. ⚙️ **Vídeos**: `python3 ~/projetos/guia-videos/produzir.py um visao-al6` → bilhete na fila `guia-videos` do
+   `continua`: explicativo 16:9 com o Nei falando a visão (avatar no estúdio HeyGen) + promocional 9:16, publicados no
+   YouTube; `guia_videos.py vincular` e o timer `guia-videos` põem os vídeos no guia nos 3 idiomas.
