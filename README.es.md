@@ -9,7 +9,7 @@
 Usas IA todos los días, pero las reglas las pone alguien más: la plataforma decide qué puede hacer, y el
 debate sobre alineación muestra que ni siquiera quienes la construyen pueden garantizar que logren detenerla.
 Este proyecto reúne la **visión de Nei Maldaner (INEMA)** sobre el tema y un **kit de terminal** para que abras
-el motor de la IA, armes tu propia solución con un motor intercambiable y descubras en qué peldaño de la
+el motor de la IA, armes tu propia solución con un motor intercambiable y descubras en qué escalón de la
 escalera **AL1 → AL6** estás tú (o tu empresa, o tu organismo público). Todo se ejecuta en tu computadora
 con Python 3.10+, sin internet, sin iniciar sesión y sin llamar a servicios externos.
 
@@ -34,7 +34,7 @@ Requisito previo: Python 3.10 o posterior. Sin dependencias ni descargas de mode
 
 ```bash
 cd kit
-python3 -m unittest -v                                   # 12 pruebas, todas deben pasar (motor, cambio, posición, conteo)
+python3 -m unittest -v                                   # 15 pruebas, todas deben pasar (motor, cambio, posición, conteo)
 
 # 1. Abrir el motor: un modelo de lenguaje de juguete
 python3 motor.py treinar textos/exemplo.txt pesos.json   # lee el texto y arma la tabla (los "pesos")
@@ -44,9 +44,9 @@ python3 motor.py gerar pesos.json "quem" 12              # genera texto palabra 
 # 2. Tu propia solución, con motor intercambiable
 python3 troca_motor.py --todos "fui cobrado duas vezes"  # la misma tarea con 3 motores; el externo viene desactivado
 
-# 3. En qué peldaño estás
-python3 posicao.py                                       # 8 preguntas de sí/no
-python3 posicao.py snsnsnnn --perfil empresa             # o todas de una vez; perfiles: pessoa, empresa, governo
+# 3. En qué escalón estás
+python3 posicao.py                                       # 9 preguntas de sí/no
+python3 posicao.py snnnsnnnn --perfil empresa             # o todas de una vez; perfiles: pessoa, empresa, governo
 
 # 4. Las palabras que más se repiten (en cualquier transcripción tuya)
 python3 repeticoes.py minha-transcricao.txt
@@ -56,7 +56,7 @@ python3 repeticoes.py minha-transcricao.txt
 |---|---|
 | `kit/motor.py` | Dentro de un modelo de lenguaje: datos → tabla de pesos → elección de la siguiente palabra |
 | `kit/troca_motor.py` | La regla, los datos y el registro son tuyos; el motor es una pieza intercambiable. Si el externo falla, el local toma el relevo |
-| `kit/posicao.py` | Si eres consumidor o constructor, qué tanto control tienes sobre la IA y en qué peldaño AL1–AL6 operas |
+| `kit/posicao.py` | Si eres consumidor o constructor, qué tanto control tienes sobre la IA y en qué escalón AL1–AL5 operas y hasta dónde subir con seguridad (AL6 como siguiente paso) |
 | `kit/repeticoes.py` | Cuenta los temas que se repiten en una transcripción (control, alineación, poder, carrera…) |
 
 ## La escalera

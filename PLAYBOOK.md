@@ -16,9 +16,9 @@ visao-al6/
 └── kit/
     ├── motor.py         treinar / olhar / gerar
     ├── troca_motor.py   a tarefa com 3 motores e queda para o local
-    ├── posicao.py       8 perguntas → papel, % nas suas mãos, degrau
+    ├── posicao.py       9 perguntas → papel, % nas suas mãos, degrau e teto
     ├── repeticoes.py    conta temas numa transcrição
-    ├── test_kit.py      12 testes
+    ├── test_kit.py      15 testes
     └── textos/
         ├── exemplo.txt  o texto que o motor lê
         └── pedidos.json exemplos de pedidos por categoria
@@ -33,9 +33,12 @@ visao-al6/
    `motor_regra` (palavras-chave), `motor_local` (vocabulário dos exemplos em `pedidos.json`) e `motor_nuvem`
    (levanta erro: desligado). `classificar` tenta o motor pedido e cai nos locais, anotando quem falhou.
    O que não se reconhece vai para `"humano"`.
-3. **Posição (`kit/posicao.py`).** Oito perguntas s/n: três de "degrau" (quanto a IA já faz) e cinco de "dono"
-   (terminal, dados portáveis, motor trocável, algo isolado, regras suas). Papel: 0–1 dono = consumidor, 4–5 =
-   construtor. Degrau: AL1 a AL4 pelas perguntas de degrau; AL5 e AL6 só com a pergunta 8 (regras suas) em sim.
+3. **Posição (`kit/posicao.py`).** Nove perguntas s/n: quatro de "degrau", uma por degrau da escada (ajuda
+   toda semana = AL2, aprova antes = AL3, só confere = AL4, roda sozinha e chama nas exceções = AL5), e cinco de
+   "dono" (terminal, dados portáveis, motor trocável, algo isolado, regras suas). Papel: 0–1 dono = consumidor,
+   4–5 = construtor. Saída em duas partes: o degrau em que você opera (o mais alto com sim) e até onde subir com
+   segurança (sem regras suas, AL4; com regras, AL5; o AL6 só como próximo passo de quem opera no AL5 com regras,
+   dados e motor nas mãos). Operar acima do teto gera um alerta.
 4. **Repetições (`kit/repeticoes.py`).** Um dicionário `tema → regex` com as variações em inglês. Saída JSON
    ordenada por vezes. Rode na transcrição e grave em `fonte/repeticoes.json`.
 5. **Testes (`kit/test_kit.py`).** Um teste por comportamento, mais um que trava os números publicados
@@ -50,7 +53,7 @@ python3 motor.py treinar textos/exemplo.txt pesos.json
 python3 motor.py olhar pesos.json controle
 python3 motor.py gerar pesos.json "quem" 12
 python3 troca_motor.py --todos "fui cobrado duas vezes"
-python3 posicao.py ssssssss --perfil governo
+python3 posicao.py sssssssss --perfil governo
 python3 repeticoes.py minha-transcricao.txt > ../fonte/repeticoes.json
 ```
 

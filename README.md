@@ -33,7 +33,7 @@ Pré-requisito: Python 3.10 ou mais novo. Nenhuma dependência, nenhum download 
 
 ```bash
 cd kit
-python3 -m unittest -v                                   # 12 testes, todos devem passar (motor, troca, posição, contagem)
+python3 -m unittest -v                                   # 15 testes, todos devem passar (motor, troca, posição, contagem)
 
 # 1. Abrir o motor: um modelo de linguagem de brinquedo
 python3 motor.py treinar textos/exemplo.txt pesos.json   # lê o texto e monta a tabela (os "pesos")
@@ -44,8 +44,8 @@ python3 motor.py gerar pesos.json "quem" 12              # gera texto palavra po
 python3 troca_motor.py --todos "fui cobrado duas vezes"  # mesma tarefa com 3 motores; o externo vem desligado
 
 # 3. Onde você está na escada
-python3 posicao.py                                       # 8 perguntas s/n
-python3 posicao.py snsnsnnn --perfil empresa             # ou de uma vez; perfis: pessoa, empresa, governo
+python3 posicao.py                                       # 9 perguntas s/n
+python3 posicao.py snnnsnnnn --perfil empresa             # ou de uma vez; perfis: pessoa, empresa, governo
 
 # 4. As palavras que mais se repetem (em qualquer transcrição sua)
 python3 repeticoes.py minha-transcricao.txt
@@ -55,7 +55,7 @@ python3 repeticoes.py minha-transcricao.txt
 |---|---|
 | `kit/motor.py` | Dentro de um modelo de linguagem: dados → tabela de pesos → escolha da próxima palavra |
 | `kit/troca_motor.py` | A regra, os dados e o registro são seus; o motor é uma peça que se troca. Se o externo falha, o local assume |
-| `kit/posicao.py` | Consumidor ou construtor, quanto da IA está nas suas mãos e em que degrau AL1–AL6 você opera |
+| `kit/posicao.py` | Consumidor ou construtor, quanto da IA está nas suas mãos e em que degrau AL1–AL5 você opera e até onde subir (AL6 como próximo passo) |
 | `kit/repeticoes.py` | Conta os temas que se repetem numa transcrição (controle, alinhamento, poder, corrida…) |
 
 ## A escada

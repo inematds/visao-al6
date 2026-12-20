@@ -33,7 +33,7 @@ Requires Python 3.10 or later. No dependencies or model downloads.
 
 ```bash
 cd kit
-python3 -m unittest -v                                   # All 12 tests should pass (engine, swapping, position, counting)
+python3 -m unittest -v                                   # All 15 tests should pass (engine, swapping, position, counting)
 
 # 1. Look inside the engine: a toy language model
 python3 motor.py treinar textos/exemplo.txt pesos.json   # reads the text and builds the table (the "weights")
@@ -44,8 +44,8 @@ python3 motor.py gerar pesos.json "quem" 12              # generates text one wo
 python3 troca_motor.py --todos "fui cobrado duas vezes"  # same task with 3 engines, with the external engine disabled by default
 
 # 3. Find your place on the ladder
-python3 posicao.py                                       # 8 yes/no questions
-python3 posicao.py snsnsnnn --perfil empresa             # or answer all at once using one of these profiles: pessoa, empresa, governo
+python3 posicao.py                                       # 9 yes/no questions
+python3 posicao.py snnnsnnnn --perfil empresa             # or answer all at once using one of these profiles: pessoa, empresa, governo
 
 # 4. Find the most frequently repeated words in any transcript of your own
 python3 repeticoes.py minha-transcricao.txt
@@ -55,7 +55,7 @@ python3 repeticoes.py minha-transcricao.txt
 |---|---|
 | `kit/motor.py` | Inside a language model: data → weight table → next-word selection |
 | `kit/troca_motor.py` | You own the rule, the data, and the log, and you can swap out the engine. If the external engine fails, the local one takes over |
-| `kit/posicao.py` | Whether you’re a consumer or a builder, how much control you have over the AI, and which rung of AL1–AL6 you operate on |
+| `kit/posicao.py` | Whether you’re a consumer or a builder, how much control you have over the AI, and which rung of AL1–AL5 you operate on and how far you can safely climb (AL6 as the next step) |
 | `kit/repeticoes.py` | Counts recurring themes in a transcript (control, alignment, power, the race…) |
 
 ## The ladder

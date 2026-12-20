@@ -1,16 +1,18 @@
-# Pendente — visao-al6 (20/12/2026, sessão encerrada por contexto)
+# Pendente — visao-al6
 
-1. **posicao.py não bate com a escada** (achado do revisor final): `sssnnnnn` (tarefa roda sozinha = AL5 na
-   ESCADA do futuro2028) sai AL4; `ssssssss` sai AL6 sem pergunta sobre a IA propor melhorias; AL3 e AL4 juntos na
-   pergunta 2. Correção planejada: 9 perguntas (4 de degrau: ajuda semanal AL2, aprova antes AL3, só confere AL4,
-   roda sozinha e chama nas exceções AL5; 5 de dono), saída "degrau em que você opera" + "até onde subir com
-   segurança" (AL6 = próximo passo só com regras, dados e motor nas mãos). Ajustar test_kit.py, README (exemplos de
-   8 letras), PLAYBOOK passo 3, guia Peça 3 + passo 1 + pedido + chips ("oito" → "nove") e animação (9 bolinhas),
-   depois `novo-guia.py visao-al6 --idiomas`, conferência (modelo 2), push.
-2. **Medido/barras do guia:** dizer "numa montagem" nas 8 vezes seguidas (PT/EN/ES).
-3. **Portal EN/ES:** linhas em `portal/src/data/translated-courses.ts` (kind 'projeto', id 10000+, URLs /guia/en/ e
-   /guia/es/), push só do portal.
-4. **Trava:** rodar `pronto-para-revisar.py ~/projetos/visao-al6` agora que os links respondem e ver PRONTO.
-5. **Telegram 6608** fala em "8 perguntas": não apagar nada sem aprovação do Nei; se mudar para 9, avisar.
-6. **Bilhete do vídeo** (`~/projetos/output/guia-videos/guia-visao-al6/CONTINUAR.md`, continua msg 5342): fala em 1ª
-   pessoa segue `~/projetos/wifi/PERFIL-NEI-MALDANER.md`; as 8 repetições são montagem do vídeo de referência.
+Atualizado em 20/12/2026.
+
+1. **Telegram 6608** ainda fala em "8 perguntas" (mensagem do bloco "Sua posição"). Nada é apagado nem editado
+   sem o sim do Nei para aquela mensagem; a proposta é postar no mesmo tópico uma mensagem nova com a atualização
+   (9 perguntas, degrau em que opera + até onde subir).
+2. **Vídeos** (`~/projetos/output/guia-videos/guia-visao-al6/CONTINUAR.md`, continua msg 5342): o bilhete já diz
+   "nove perguntas" e que as 8 repetições são uma montagem.
+
+## Resolvido em 20/12/2026
+
+- `kit/posicao.py` com 9 perguntas (4 de degrau AL2–AL5, 5 de dono), saída "degrau em que você opera" +
+  "até onde subir com segurança" (sem regras suas, AL4; AL6 só como próximo passo do AL5 com regras, dados e motor)
+  e alerta quando opera acima do limite; 15 testes; README, PLAYBOOK e guia PT/EN/ES atualizados.
+- Guia: as 8 repetições seguidas de "alinhamento" ditas como montagem do vídeo (PT/EN/ES).
+- Portal EN/ES: `translated-courses.ts` id 10358 (portal bbb386c).
+- Trava `pronto-para-revisar.py`: PRONTO.

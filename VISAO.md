@@ -9,7 +9,7 @@
 1. **"Alinhamento sem controle."** O debate acusa o setor de trocar a palavra *controle* por *alinhamento*. Alinhar
    é ensinar a IA a querer o certo. Controlar é garantir que ela para quando alguém manda parar.
 2. **"Alinhamento virou slogan."** Para quem fala no vídeo, a palavra é dita tanto que parece campanha: num trecho,
-   pessoas diferentes dizem "alinhamento" oito vezes seguidas, em menos de cinco segundos.
+   pessoas diferentes dizem "alinhamento" oito vezes seguidas, numa montagem do vídeo.
 3. **"O controle se perde antes do lançamento."** A hipótese: o risco maior não está no produto que chega ao
    público. Está no primeiro contato da IA mais capaz com as pessoas, ainda dentro do laboratório.
 4. **"Duas corridas, não uma."** Uma é pela liderança, e se ganha com **ferramentas controláveis**. A outra é para

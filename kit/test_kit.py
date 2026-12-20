@@ -51,19 +51,38 @@ class TrocaMotor(unittest.TestCase):
 
 class Posicao(unittest.TestCase):
     def test_consumidor_no_al2(self):
-        a = posicao.avaliar("snnnnnnn")
-        self.assertEqual((a["papel"], a["degrau"]), ("consumidor", 2))
+        a = posicao.avaliar("snnnnnnnn")
+        self.assertEqual((a["papel"], a["degrau"], a["teto"]), ("consumidor", 2, 4))
 
-    def test_construtor_completo_no_al6(self):
-        a = posicao.avaliar("ssssssss", "governo")
-        self.assertEqual((a["papel"], a["degrau"], a["nas_suas_maos"]), ("construtor", 6, 100))
+    def test_tarefa_sozinha_e_al5(self):
+        # quem tem tarefa rodando sozinha opera no AL5, mesmo sem ser dono de nada
+        a = posicao.avaliar("ssssnnnnn")
+        self.assertEqual((a["degrau"], a["teto"]), (5, 4))
+        self.assertIn("sem as regras", a["alerta"])
 
-    def test_sem_regras_suas_nao_passa_do_al4(self):
-        self.assertEqual(posicao.avaliar("sssssssn")["degrau"], 4)
+    def test_al6_so_como_proximo_passo_do_al5_com_tudo_nas_maos(self):
+        a = posicao.avaliar("sssssssss", "governo")
+        self.assertEqual((a["papel"], a["degrau"], a["teto"], a["nas_suas_maos"]),
+                         ("construtor", 5, 6, 100))
+        self.assertEqual(a["alerta"], "")
+
+    def test_al3_e_al4_separados(self):
+        self.assertEqual(posicao.avaliar("ssnnnnnnn")["degrau"], 3)
+        self.assertEqual(posicao.avaliar("snsnnnnnn")["degrau"], 4)
+
+    def test_regras_suas_sem_motor_trocavel_param_no_al5(self):
+        a = posicao.avaliar("ssssssnns")
+        self.assertEqual((a["degrau"], a["teto"]), (5, 5))
+
+    def test_com_alerta_o_proximo_passo_nao_manda_subir(self):
+        for r in ("ssssssssn", "nnnsssssn", "nnnssnssn"):
+            a = posicao.avaliar(r)
+            self.assertTrue(a["alerta"], r)
+            self.assertEqual(a["proximo"], posicao.PROXIMO_ALERTA, r)
 
     def test_rejeita_resposta_errada(self):
         with self.assertRaises(ValueError):
-            posicao.avaliar("sss")
+            posicao.avaliar("ssssssss")
 
 
 class Repeticoes(unittest.TestCase):
