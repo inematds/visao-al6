@@ -23,6 +23,25 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/visao-al6/
 
 O pedido completo, com botão de copiar, está na seção "Na prática" do guia.
 
+## O que vem no kit
+
+Este kit serve para você ver a IA por dentro, testar um motor trocável e saber quanto dela está nas suas mãos, com programas e exemplos em português (digite s para sim e n para não). Para isso, você recebe:
+
+**As peças principais**
+
+- **[Motor de brinquedo](kit/motor.py)**: lê um texto, monta a tabela de pesos (quantas vezes uma palavra segue outra) e gera frases palavra por palavra.
+- **[Solução com motor trocável](kit/troca_motor.py)**: separa pedidos de clientes por assunto com motores locais; o externo vem desligado e, quando falha, o local assume.
+- **[Sua posição na escada](kit/posicao.py)**: faz nove perguntas e mostra seu degrau, quanto da IA está nas suas mãos, até onde subir e o próximo passo.
+- **[Contador de repetições](kit/repeticoes.py)**: conta 12 temas, como controle e alinhamento, numa transcrição em inglês e acha a frase curta mais repetida em seguida.
+
+**O que vem junto**
+
+- **[A visão e as chamadas](VISAO.md)**: reúne a visão do INEMA, os argumentos do debate sobre controle da IA, a escada AL1 a AL6 e os limites do projeto.
+- **[Contagem do debate](fonte/repeticoes.json)**: guarda quantas vezes cada tema apareceu na transcrição automática do debate, com as formas de cada palavra.
+- **[Textos de exemplo](kit/textos/)**: traz um texto curto para treinar o motor e nove pedidos de clientes já separados por assunto, que você pode trocar.
+- **[Playbook para construir do zero](PLAYBOOK.md)**: explica como refazer o kit desde a pasta vazia, com passos, comandos e um pedido pronto para colar na sua IA.
+- **[Testes automáticos](kit/test_kit.py)**: confere, em 15 testes, o motor, a troca de motor, a posição na escada e os números da contagem.
+
 ---
 
 ## Instalação técnica

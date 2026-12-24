@@ -24,6 +24,25 @@ Guía completa (página de inicio + paso a paso): **https://inematds.github.io/v
 
 Las instrucciones completas, con un botón para copiarlas, están en la sección "En la práctica" de la guía.
 
+## Qué incluye el kit
+
+Este kit te ayuda a ver cómo funciona la IA por dentro, probar un motor intercambiable y saber cuánto control tienes sobre tu IA, con programas y ejemplos en portugués (escribes s para sí y n para no). Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Motor de juguete](kit/motor.py)**: lee un texto, arma la tabla de pesos (cuántas veces una palabra sigue a otra) y genera frases palabra por palabra.
+- **[Solución con motor intercambiable](kit/troca_motor.py)**: clasifica solicitudes de clientes por tema con motores locales; el externo viene desactivado y, cuando falla, el local toma el relevo.
+- **[Tu posición en la escalera](kit/posicao.py)**: hace nueve preguntas y te muestra tu escalón, cuánto control tienes sobre tu IA, hasta dónde puedes subir y el siguiente paso.
+- **[Contador de repeticiones](kit/repeticoes.py)**: cuenta 12 temas, como control y alineación, en una transcripción en inglés y encuentra la frase corta que más se repite de forma consecutiva.
+
+**Qué más incluye**
+
+- **[La visión y los puntos clave (en portugués)](VISAO.md)**: reúne la visión de INEMA, los argumentos del debate sobre el control de la IA, la escalera de AL1 a AL6 y los límites del proyecto.
+- **[Recuento del debate](fonte/repeticoes.json)**: guarda cuántas veces apareció cada tema en la transcripción automática del debate, con las formas de cada palabra.
+- **[Textos de ejemplo](kit/textos/)**: trae un texto corto para entrenar el motor y nueve solicitudes de clientes ya clasificadas por tema, que puedes cambiar.
+- **[Playbook para construir desde cero (en portugués)](PLAYBOOK.md)**: explica cómo rehacer el kit desde una carpeta vacía, con pasos, comandos y una instrucción lista para pegar en tu IA.
+- **[Pruebas automáticas](kit/test_kit.py)**: verifica, en 15 pruebas, el motor, el cambio de motor, la posición en la escalera y los números del recuento.
+
 ---
 
 ## Instalación técnica

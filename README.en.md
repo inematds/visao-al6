@@ -23,6 +23,25 @@ Full guide (landing page and step-by-step instructions) at **https://inematds.gi
 
 The full prompt, with a copy button, is in the guide’s “In practice” section.
 
+## What’s in the kit
+
+This kit helps you see how AI works on the inside, try out a swappable engine, and find out how much control you have over your AI, with programs and examples in Portuguese (type s for yes and n for no). Here’s what you get:
+
+**The main parts**
+
+- **[Toy engine](kit/motor.py)**: reads a text, builds the table of weights (how often one word follows another), and generates sentences word by word.
+- **[Solution with a swappable engine](kit/troca_motor.py)**: sorts customer requests by topic using local engines; the external engine is off by default and, when it fails, the local engine takes over.
+- **[Your place on the ladder](kit/posicao.py)**: asks nine questions and shows your rung, how much control you have over your AI, how far you can climb, and your next step.
+- **[Repetition counter](kit/repeticoes.py)**: counts 12 themes, such as control and alignment, in an English transcript and finds the short phrase repeated most often back to back.
+
+**What else is included**
+
+- **[The perspective and the key points (in Portuguese)](VISAO.md)**: brings together INEMA’s perspective, the arguments from the debate about who controls AI, the AL1 to AL6 ladder, and the project’s limits.
+- **[Debate count](fonte/repeticoes.json)**: records how many times each theme came up in the automatic transcript of the debate, along with the forms of each word.
+- **[Sample texts](kit/textos/)**: includes a short text for training the engine and nine customer requests already sorted by topic, which you can swap out.
+- **[Playbook for building from scratch (in Portuguese)](PLAYBOOK.md)**: explains how to rebuild the kit from an empty folder, with steps, commands, and a ready-made prompt to paste into your AI.
+- **[Automated tests](kit/test_kit.py)**: checks, in 15 tests, the engine, the engine swap, your place on the ladder, and the numbers in the count.
+
 ---
 
 ## Technical setup
