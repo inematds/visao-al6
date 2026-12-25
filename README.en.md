@@ -23,6 +23,13 @@ Full guide (landing page and step-by-step instructions) at **https://inematds.gi
 
 The full prompt, with a copy button, is in the guide’s “In practice” section.
 
+## How much it costs
+
+The guide and the kit are free, and the programs run on your computer with no usage fees. The easiest way is to paste a request into Claude Code or Codex, which come with a Claude or ChatGPT subscription; check the price on the official site. From the terminal, you can use it without a subscription.
+
+- **🧠 AI:** Claude Code or Codex reads the kit, explains the parts, runs the commands with your permission, and comments on the result. This uses up your plan's limit.
+- **⚙️ Software, no AI:** Toy engine, engine swap, nine ladder questions, word counter, and tests. All in Python, with no internet, no account, and no AI usage.
+
 ## What’s in the kit
 
 This kit helps you see how AI works on the inside, try out a swappable engine, and find out how much control you have over your AI, with programs and examples in Portuguese (type s for yes and n for no). Here’s what you get:

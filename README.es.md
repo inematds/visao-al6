@@ -24,6 +24,13 @@ Guía completa (página de inicio + paso a paso): **https://inematds.github.io/v
 
 Las instrucciones completas, con un botón para copiarlas, están en la sección "En la práctica" de la guía.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos y los programas se ejecutan en tu computadora sin cobro por uso. En la forma más fácil, pegas una solicitud en Claude Code o en Codex, que vienen con la suscripción de Claude o de ChatGPT; revisa el precio en el sitio oficial. Desde la terminal, puedes usarlo sin suscripción.
+
+- **🧠 IA:** Claude Code o Codex lee el kit, explica las piezas, ejecuta los comandos con tu permiso y comenta el resultado. Esto consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** Motor de juguete, cambio de motor, nueve preguntas de la escalera, contador de palabras y pruebas. Todo en Python, sin internet, sin cuenta y sin gastar IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a ver cómo funciona la IA por dentro, probar un motor intercambiable y saber cuánto control tienes sobre tu IA, con programas y ejemplos en portugués (escribes s para sí y n para no). Para eso, recibes lo siguiente:

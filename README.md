@@ -23,6 +23,13 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/visao-al6/
 
 O pedido completo, com botão de copiar, está na seção "Na prática" do guia.
 
+## Quanto custa
+
+O guia e o kit são gratuitos e os programas rodam no seu computador sem cobrança por uso. No jeito mais fácil, você cola um pedido no Claude Code ou no Codex, que vêm com a assinatura do Claude ou do ChatGPT; confira o preço no site oficial. Pelo terminal, dá para usar sem assinatura.
+
+- **🧠 IA:** O Claude Code ou o Codex lê o kit, explica as peças, roda os comandos com o seu sim e comenta o resultado. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** Motor de brinquedo, troca de motor, nove perguntas da escada, contador de palavras e testes. Tudo em Python, sem internet, sem conta e sem gastar IA.
+
 ## O que vem no kit
 
 Este kit serve para você ver a IA por dentro, testar um motor trocável e saber quanto dela está nas suas mãos, com programas e exemplos em português (digite s para sim e n para não). Para isso, você recebe:
