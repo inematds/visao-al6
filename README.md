@@ -6,6 +6,8 @@
 
 ## O que é
 
+> 🪜 **A escada completa, do AL1 ao AL7, com exemplos e quando subir de nível:** [Níveis de autonomia da IA](https://www.inema.club/ia/niveis-de-autonomia-da-ia/), no INEMA.CLUB. É a definição atual da escada; se algum nível estiver descrito de outro jeito aqui, vale a de lá.
+
 Você usa IA todo dia, mas as regras dela são de outra pessoa: a plataforma decide o que ela pode fazer, e o
 debate sobre alinhamento mostra que nem quem a constrói garante que consegue pará-la. Este projeto junta a
 **visão do Nei Maldaner (INEMA)** sobre isso e um **kit de terminal** para você abrir o motor da IA, montar uma
